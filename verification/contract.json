@@ -1,0 +1,8 @@
+{
+  "scope": "Meilisearch 即时前缀容错搜索器，按查询前缀长度统计失配字符数并在 max_typos(0..2) 容差内返回命中数。",
+  "domain": "max_typos 0..3 与 9 组精确/1错/2错/空查询串共 36 组即时检索。",
+  "mutant": [
+    "    if max_typos < 0 || max_typos > 2 {",
+    "    if max_typos < 0 || max_typos >= 2 {"
+  ]
+}
