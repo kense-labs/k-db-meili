@@ -1,6 +1,6 @@
 # k-db-meili
 
-K0659 · 即时搜索接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0659 · 即时搜索接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Meilisearch 即时前缀容错搜索器，按查询前缀长度统计失配字符数并在 max_typos(0..2) 容差内返回命中数。
 
@@ -11,7 +11,7 @@ Meilisearch 即时前缀容错搜索器，按查询前缀长度统计失配字�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_meili;`：
 
 ```sh
-k add kense-labs/k-db-meili --version "^0.1.0"
+k add kense-labs/k-db-meili --version "^0.1.1"
 k lock
 k audit
 ```
