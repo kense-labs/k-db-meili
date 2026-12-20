@@ -11,5 +11,8 @@ fn main() {
     let bad = db_meili::search_text(corpus, 3, "app", 4);
     assert(!bad.ok && bad.rc == 2 && bad.req_id == 3);
     assert(db_meili::meili_diagnostic(bad.rc) == "typo tolerance must be within 0..2");
+    // edge coverage
+    let inv = db_meili::search_text(corpus, 0, "app", 1);
+    assert(!inv.ok && inv.rc == 1 && db_meili::meili_diagnostic(inv.rc) == "empty query or invalid request id");
     print("E2E OK");
 }
