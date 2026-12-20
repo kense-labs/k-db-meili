@@ -1,4 +1,4 @@
-namespace core;
+namespace db_meili_core;
 
 import std;
 

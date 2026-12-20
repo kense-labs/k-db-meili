@@ -1,7 +1,7 @@
 namespace db_meili;
 
 import std;
-import .internal.core;
+import .internal.db_meili_core;
 
 struct SearchResult {
     ok:         bool = false,
@@ -31,7 +31,7 @@ fn search_text(corpus: const u8[:], req_id: i64, query: const u8[:], max_typos: 
     for i in 0..(corpus.len + 1) {
         if i == corpus.len || corpus[i] == 124 {
             if i > start {
-                let d = core::prefix_mismatches(corpus[start..i], query);
+                let d = db_meili_core::prefix_mismatches(corpus[start..i], query);
                 if d <= max_typos {
                     hits += 1;
                     if d < best { best = d; }
