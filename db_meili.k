@@ -11,14 +11,14 @@ struct SearchResult {
     best_typos: i64  = -1,
 }
 
-fn meili_diagnostic(rc: i64) -> const u8[:] {
+inline fn meili_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty query or invalid request id"; }
     return "typo tolerance must be within 0..2";
 }
 
 // docs are pipe-separated ASCII words e.g. "apple|apply|banana"
-fn search_text(corpus: const u8[:], req_id: i64, query: const u8[:], max_typos: i64) -> SearchResult {
+inline fn search_text(corpus: const u8[:], req_id: i64, query: const u8[:], max_typos: i64) -> SearchResult {
     if req_id <= 0 || query.len == 0 {
         return SearchResult { ok: false, rc: 1, req_id: req_id, hits: 0, best_typos: -1 };
     }
